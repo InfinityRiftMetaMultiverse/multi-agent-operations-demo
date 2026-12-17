@@ -1,77 +1,42 @@
-# A supervisor and its team of agents
+# Agent control
 
-Simple automations break when work needs judgment. Here a supervisor hands each task to a specialist agent, a checker reviews it, and money or sending waits for a person.
+**Infinity Rift**  ·  A supervisor and its team of agents
 
-**What it changes:** Work that crosses departments moves without constant handoffs.
+[Interactive demo](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/multi-agent-operations) &nbsp; · &nbsp; [Walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/multi-agent-operations#v) &nbsp; · &nbsp; [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
 
-**[Run it or watch the walkthrough](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/multi-agent-operations)** · [All projects](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
+![Task routing at the default setting](docs/preview.png)
 
-## What this repo is
+Raise the approval limit and trace what happens to invoice 771.
 
-A sample build that shows how I would approach the problem. It is not client work.
+## Try a decision
 
-- **Real here:** the decision rules in `rules.js`, the tests, and the page that runs them.
-- **Simulated here:** the cloud services, the AI model scores and all the data. Nothing is sent anywhere.
+Set **Agents may spend without asking up to** to **$0**, then **$500**. Follow **A-133** in the results.
 
-## How it works
+| Setting | Decision | Reason |
+|---|---|---|
+| $0 | Finance agent prepared $30 | Over the $0 limit, so a person approves |
+| $500 | Finance agent paid $30 | Within the $500 limit |
 
-```mermaid
-flowchart LR
-  S0["Task arrives"] --> S1
-  S1["Supervisor picks"] --> S2
-  S2["Agent works"] --> S3
-  S3["Checker reviews"] --> S4
-  S4["Person approves"] --> S5
-  S5["State saved"]
-  S5 --> D{Decision}
-  D --> Done
-  D --> Person["Needs a person"]
-  D --> Stopped
+## Publication history
+
+Published as a public recreation during the week of December 14, 2026. The commit history starts with this portfolio release. This example isolates a workflow pattern from private work. The public scenario and records are illustrative. To respect client NDAs, original repositories, identities, operational records and credentials stay private.
+
+This edition runs JavaScript rules on synthetic records. Model scores and third-party responses are fixtures. No client account or live integration is required.
+
+## Run locally
+
+Open [index.html](index.html) in a browser. Use Node.js 20 or later for the tests. No dependencies or API keys are required.
+
+```sh
+npm test
+node -e "console.table(require('./rules.js').run())"
 ```
 
-Every item ends in one of three ways: done, needs a person, or stopped. Each decision comes with a reason.
+## Engineering guide
 
-## Sample results
+- [Architecture, workflow and integration boundaries](docs/architecture.md)
+- [Input samples, outputs and parameter contract](docs/contract.md)
+- [Verification matrix and release checklist](docs/verification.md)
+- [Confidentiality and security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Release history](CHANGELOG.md)
 
-With "Agents may spend without asking up to" set to $50:
-
-| Item | Input | Result | What happens | Why |
-|---|---|---|---|---|
-| A-131 | Research three suppliers for copper pipe | Done | Research agent finished, sources checked | The checker found a source for each claim |
-| A-132 | Pay invoice 771 | Needs a person | Finance agent prepared $640 | Over the $50 limit, so a person approves |
-| A-133 | Pay software renewal | Done | Finance agent paid $30 | Within the $50 limit |
-| A-134 | Follow up with a lead who replied "stop" | Stopped | Sales agent stopped | The person opted out, so nothing is sent |
-| A-135 | Research a supplier; machine restarted at step 3 | Done | Research agent resumed at step 3 | Saved state means steps 1 and 2 did not run twice |
-
-Move the slider on the page and the results change.
-
-## Rules it never breaks
-
-- Money over the limit waits for a person
-- Stop means stop
-- Work resumes where it left off
-
-## Run it
-
-```bash
-npm test      # checks every decision, needs Node 20 or newer, nothing to install
-npm start     # opens the page on a local server
-```
-
-You can also open `index.html` directly.
-
-## Files
-
-| File | What it holds |
-|---|---|
-| `rules.js` | Sample data and the `decide` function |
-| `rules.test.js` | One test per decision, plus one for the slider |
-| `index.html` | The interactive page |
-
-## In production
-
-The full version would use LangGraph, LangChain, Python, Claude, OpenAI, PostgreSQL, pgvector, Redis, FastAPI, LangSmith. The rules sit between the AI step and any action, so the model suggests and plain code decides.
-
----
-
-Ethan Paulson · [Portfolio](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app) · [LinkedIn](https://www.linkedin.com/in/ethan-paulson-mba/) · ethan@infinityrift.com
+Built by [Ethan Paulson, MBA](https://www.linkedin.com/in/ethan-paulson-mba/) · [Infinity Rift](https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app)
