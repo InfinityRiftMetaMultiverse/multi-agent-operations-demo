@@ -4,7 +4,7 @@ const views = {
     "Task routing",
     "#b6a6ff",
     "Tasks",
-    "Raise the approval limit and trace what happens to invoice 771.",
+    "Raise the limit from $25 to $50. Watch the $30 software renewal clear while the $640 invoice stays on hold.",
   ],
 };
 function instrument(p, k, selected = -1) {
