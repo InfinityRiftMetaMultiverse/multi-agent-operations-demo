@@ -1,6 +1,6 @@
 {
   "name": "multi-agent-operations-demo",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "A supervisor and its team of agents",
   "scripts": {
@@ -10,5 +10,5 @@
   "engines": {
     "node": ">=20"
   },
-  "homepage": "https://ethan-paulson-portfolio-infinityriftmetamultiverses-projects.vercel.app/projects/multi-agent-operations"
+  "homepage": "https://portfolio.infinityrift.com/projects/multi-agent-operations"
 }
